@@ -1,0 +1,20 @@
+name: Rename export
+on:
+  push:
+    branches: [deploy-export-20261229-2054]
+    paths: ['.github/workflows/rename-export.yml']
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: deploy-export-20261229-2054
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv f-b-consultant-website.html index.html
+          git commit -m "Rename f-b-consultant-website.html to index.html"
+          git push
